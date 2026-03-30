@@ -2,54 +2,77 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Calculator App</title>
+<title>Advanced Calculator</title>
 
 <style>
 body {
-    background: #222;
+    margin: 0;
+    height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    background: linear-gradient(135deg, #1e1e2f, #2c2c54);
     font-family: Arial;
 }
 
 .calculator {
-    background: #333;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
     padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 0 15px #000;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
 }
 
 #display {
     width: 100%;
-    height: 50px;
-    margin-bottom: 10px;
+    height: 60px;
+    font-size: 24px;
     text-align: right;
-    font-size: 22px;
     padding: 10px;
     border: none;
-    border-radius: 5px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background: #000;
+    color: #0f0;
 }
 
 .buttons {
     display: grid;
-    grid-template-columns: repeat(4, 60px);
+    grid-template-columns: repeat(4, 70px);
     gap: 10px;
 }
 
 button {
-    height: 50px;
+    height: 55px;
     font-size: 18px;
     border: none;
-    border-radius: 5px;
-    background: #555;
+    border-radius: 10px;
+    background: #3a3a5c;
     color: white;
     cursor: pointer;
+    transition: 0.2s;
 }
 
 button:hover {
-    background: #777;
+    background: #5757a1;
+    transform: scale(1.05);
+}
+
+.operator {
+    background: #ff9500;
+}
+
+.operator:hover {
+    background: #e08900;
+}
+
+.equal {
+    background: #28a745;
+    grid-column: span 2;
+}
+
+.equal:hover {
+    background: #1e7e34;
 }
 
 .zero {
@@ -66,51 +89,68 @@ button:hover {
     <div class="buttons">
         <button onclick="clearDisplay()">C</button>
         <button onclick="deleteLast()">DEL</button>
-        <button onclick="appendValue('/')">/</button>
-        <button onclick="appendValue('*')">*</button>
+        <button onclick="appendValue('%')">%</button>
+        <button class="operator" onclick="appendValue('/')">÷</button>
 
         <button onclick="appendValue('7')">7</button>
         <button onclick="appendValue('8')">8</button>
         <button onclick="appendValue('9')">9</button>
-        <button onclick="appendValue('-')">-</button>
+        <button class="operator" onclick="appendValue('*')">×</button>
 
         <button onclick="appendValue('4')">4</button>
         <button onclick="appendValue('5')">5</button>
         <button onclick="appendValue('6')">6</button>
-        <button onclick="appendValue('+')">+</button>
+        <button class="operator" onclick="appendValue('-')">−</button>
 
         <button onclick="appendValue('1')">1</button>
         <button onclick="appendValue('2')">2</button>
         <button onclick="appendValue('3')">3</button>
-        <button onclick="calculate()">=</button>
+        <button class="operator" onclick="appendValue('+')">+</button>
 
-        <button onclick="appendValue('0')" class="zero">0</button>
+        <button class="zero" onclick="appendValue('0')">0</button>
         <button onclick="appendValue('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
     </div>
 </div>
 
 <script>
+let display = document.getElementById("display");
+
 function appendValue(value) {
-    document.getElementById("display").value += value;
+    display.value += value;
 }
 
 function clearDisplay() {
-    document.getElementById("display").value = "";
+    display.value = "";
 }
 
 function deleteLast() {
-    let current = document.getElementById("display").value;
-    document.getElementById("display").value = current.slice(0, -1);
+    display.value = display.value.slice(0, -1);
 }
 
 function calculate() {
     try {
-        let result = eval(document.getElementById("display").value);
-        document.getElementById("display").value = result;
+        display.value = eval(display.value);
     } catch {
-        alert("Invalid Expression");
+        display.value = "Error";
     }
 }
+
+// ⌨️ Keyboard support
+document.addEventListener("keydown", function(e) {
+    if ((e.key >= '0' && e.key <= '9') || ['+', '-', '*', '/', '.', '%'].includes(e.key)) {
+        appendValue(e.key);
+    } 
+    else if (e.key === "Enter") {
+        calculate();
+    } 
+    else if (e.key === "Backspace") {
+        deleteLast();
+    } 
+    else if (e.key === "Escape") {
+        clearDisplay();
+    }
+});
 </script>
 
 </body>
